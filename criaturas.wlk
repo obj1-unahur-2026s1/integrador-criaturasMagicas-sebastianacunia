@@ -1,18 +1,15 @@
 import roles.*
 class Criatura {
     var property poderMagico
-    const astucia
-    const rolesDisponibles = #{guardian, Domador, hechicero}
-    var rolActual 
+    const property astucia
+    //const rolesDisponibles = #{guardian, Domador, hechicero}
+    var rol
 
-    method cambiarRol(rol) {
-        if (rolesDisponibles.contains(rol))
-            rolActual = rol
-    }
+    method ritualDeCambioDeRol() { rol = rol.cambioDeRol() }
     method poderOfensivo() {poderMagico * 10 + self.poderExtraPorRol()}
-    method poderExtraPorRol() = rolActual.poderOfensivo()
+    method poderExtraPorRol() = rol.poderOfensivo()
     method esCriaturaAstuta()
-    method esCriaturaExtraordinaria() = rolActual.esExtraordinario(self)
+    method esCriaturaExtraordinaria() = rol.esExtraordinario(self)
     method esCriaturaFormidable() = self.esCriaturaAstuta() || self.esCriaturaExtraordinaria()
 
 }
@@ -30,7 +27,7 @@ class Hada inherits Criatura{
     method aumetarRangoDeVuelo(cantidad) {
         kmQuePuedeVolar = (kmQuePuedeVolar + cantidad).min(25)
     }
-    override method esCriaturaAstuta() = astucia > 50
+    override method esCriaturaAstuta() = self.astucia() > 50
     override method esCriaturaExtraordinaria() = super() && kmQuePuedeVolar > 10
 
 }
